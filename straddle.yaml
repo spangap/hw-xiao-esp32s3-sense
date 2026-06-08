@@ -1,0 +1,39 @@
+# hw-seeed-sense — board HAL straddle for the Seeed Studio XIAO ESP32S3 Sense.
+#
+# A plain (non-buildable) board straddle: it doesn't decide what the device
+# DOES, it only describes the board so an app can use it. seccam hard-requires
+# it; any other XIAO-Sense app can too. Today it is CONFIG-ONLY — it ships no
+# firmware sources: the board's memory profile and SD-card wiring ride in via
+# its kconfig: fragments. The camera/PDM-mic HAL still lives in the consuming
+# app (seccam, main/Seeed_XIAO_ESP32S3_Sense.h) until camera/audio straddles
+# factor it out — at which point those sources would land here.
+schema_version: 1
+name: spangap/hw-seeed-sense
+prefix: seeedsense
+firmware: esp-idf
+version: 0.1.0
+platforms: [idf]
+# Board VALUES, fed to the symbols other straddles / IDF DEFINE through the
+# collected staging/sdkconfig.spangap-fragments. A board straddle is non-
+# buildable, so a sdkconfig.defaults here would be IGNORED — the hardware
+# profile MUST live in kconfig: to reach a build.
+kconfig:
+  # Board memory: 8 MB flash (QIO from the platform), 8 MB octal PSRAM (S3R8).
+  - CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+  - CONFIG_SPIRAM_MODE_OCT=y
+  # Internal-DRAM relief — push WiFi/lwIP buffers into PSRAM. spangap-core tunes
+  # WiFi for bursty video (TX_BA_WIN=32, DYNAMIC_TX_BUFFER_NUM=64), which on this
+  # board claims most of the ~114 KB of free internal SRAM once the radio comes
+  # up. That starves the DMA-only internal pool, so after wifi_init the SDMMC
+  # read bounce buffer (the card mounts fine first), the camera lcd_cam object,
+  # etc. all fail with ESP_ERR_NO_MEM (0x101). Moving WiFi/lwIP buffers to PSRAM
+  # frees that internal pool while keeping the throughput tuning.
+  - CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+  # SD card — the XIAO Sense's SDMMC slot in 1-bit mode (only D0 wired). Sets
+  # VALUES for the CONFIG_SPANGAP_SDCARD_* symbols spangap-core's SD driver
+  # DEFINES; spangapInit() calls fs_mount_sd() automatically when SDCARD=y.
+  - CONFIG_SPANGAP_SDCARD=y
+  - CONFIG_SPANGAP_SDCARD_BUS_SDMMC=y
+  - CONFIG_SPANGAP_SDCARD_PIN_CLK=7
+  - CONFIG_SPANGAP_SDCARD_PIN_CMD=9
+  - CONFIG_SPANGAP_SDCARD_PIN_D0=8
