@@ -27,7 +27,9 @@ kconfig:
   # up. That starves the DMA-only internal pool, so after wifi_init the SDMMC
   # read bounce buffer (the card mounts fine first), the camera lcd_cam object,
   # etc. all fail with ESP_ERR_NO_MEM (0x101). Moving WiFi/lwIP buffers to PSRAM
-  # frees that internal pool while keeping the throughput tuning.
+  # frees that internal pool while keeping the throughput tuning. Per-board (not
+  # in spangap-core defaults): a display board like the T-Deck has no internal
+  # headroom for this — it would starve WiFi's internal-only static RX buffers.
   - CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
   # SD card — the XIAO Sense's SDMMC slot in 1-bit mode (only D0 wired). Sets
   # VALUES for the CONFIG_SPANGAP_SDCARD_* symbols spangap-core's SD driver
