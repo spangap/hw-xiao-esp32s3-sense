@@ -1,4 +1,4 @@
-# hw-seeed-sense — board profile for the Seeed Studio XIAO ESP32S3 Sense
+# hw-xiao-esp32s3-sense — board profile for the Seeed Studio XIAO ESP32S3 Sense
 
 A config-only board straddle for the **Seeed Studio XIAO ESP32S3 Sense**. It
 doesn't decide what the device *does* — it only describes the board so an app

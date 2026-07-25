@@ -1,4 +1,4 @@
-# hw-seeed-sense — board HAL straddle for the Seeed Studio XIAO ESP32S3 Sense.
+# hw-xiao-esp32s3-sense — board HAL straddle for the Seeed Studio XIAO ESP32S3 Sense.
 #
 # A plain (non-buildable) board straddle: it doesn't decide what the device
 # DOES, it only describes the board so an app can use it. seccam hard-requires
@@ -8,7 +8,7 @@
 # app (seccam, main/Seeed_XIAO_ESP32S3_Sense.h) until camera/audio straddles
 # factor it out — at which point those sources would land here.
 schema_version: 1
-name: spangap/hw-seeed-sense
+name: spangap/hw-xiao-esp32s3-sense
 prefix: seeedsense
 firmware: esp-idf
 version: 0.0.0

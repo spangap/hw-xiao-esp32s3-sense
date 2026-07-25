@@ -1,4 +1,4 @@
-# hw-seeed-sense — internals
+# hw-xiao-esp32s3-sense — internals
 
 Maintainer reference for the Seeed XIAO ESP32S3 Sense board profile. The
 [README](README.md) is the operator guide. This straddle is **config-only**: it
