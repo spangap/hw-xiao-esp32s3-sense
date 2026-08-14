@@ -33,6 +33,28 @@ There is **nothing to call**. When this straddle is staged into a build, its
 fragments are merged automatically; `spangapInit()` then mounts the SD card on
 its own because `CONFIG_SPANGAP_SDCARD` is set. No init hook, no bring-up.
 
+## Board identity (`detect_hw`)
+
+`esp-idf/src/detect.cpp` answers one question about this board: it returns
+`"hw-xiao-esp32s3-sense"` when the hardware under the firmware is this board, and NULL when
+it is not. What it asks:
+
+8 MB flash — the Sense expansion mounts on the 8 MB module and not on the 16 MB
+Plus, so the size rules the Plus out — then a camera answering its chip-ID
+register over SCCB on the DVP socket. XCLK is generated for the length of the
+probe, because a DVP sensor clocks its SCCB block off it and will not ack
+without it.
+
+spangap-core calls it before the first `onStart()` — the last moment no bus is
+claimed — and **halts the device awake** when the answer disagrees with the board
+this image was built for, since every pin map here would then belong to someone
+else's hardware. The confirmed answer is published as `sys.hw` and announced on
+the console as `build: hw hw-xiao-esp32s3-sense`. flashmon's standalone detector carries a
+hand-kept copy of the same function, renamed `detect_hw_xiao_esp32s3_sense`, to identify a chip
+whose firmware is unknown; change one, change the other. See
+[spangap-core/docs/init.md](../spangap-core/docs/init.md) and
+[flashmon/docs/detect.md](../flashmon/docs/detect.md).
+
 ## Pin map (XIAO ESP32S3 Sense)
 
 The SD-card pins below are the ones this straddle sets; the camera and PDM-mic
