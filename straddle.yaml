@@ -20,6 +20,15 @@ platforms: [idf]
 kconfig:
   # Board memory: 8 MB flash (QIO from the platform), 8 MB octal PSRAM (S3R8).
   - CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+  # State floor = the offset where the runtime read-write /state partition
+  # begins; /state then fills the rest of the real 8 MB chip. WITHOUT this the
+  # floor defaults to the whole flash container, so `app` expands to fill all
+  # 8 MB and NO /state partition exists (the device has nowhere to store user
+  # data). The 6 MB floor gives `app` ~5.2 MB (the floor less the 512 KB updater
+  # slot, the 64 KB app start and the `fixed` spanfs that carries the browser
+  # SPA) and leaves 2 MB for /state. Changing this relocates /state → existing
+  # devices factory-reset on the next boot, so warn users before bumping it.
+  - CONFIG_SPANGAP_MAX_FIRMWARE_KB=6144
   - CONFIG_SPIRAM_MODE_OCT=y
   # Internal-DRAM relief — push WiFi/lwIP buffers into PSRAM. spangap-core tunes
   # WiFi for bursty video (TX_BA_WIN=32, DYNAMIC_TX_BUFFER_NUM=64), which on this

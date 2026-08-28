@@ -17,6 +17,7 @@ profile must come in as `kconfig:` fragments to reach a build.
 |---|---|---|---|
 | `CONFIG_ESPTOOLPY_FLASHSIZE_8MB` | `y` | IDF | 8 MB QIO flash (ESP32-S3R8). |
 | `CONFIG_SPIRAM_MODE_OCT` | `y` | IDF | 8 MB octal-mode PSRAM. |
+| `CONFIG_SPANGAP_MAX_FIRMWARE_KB` | `6144` | spangap-core | State floor at 6 MB: `app` gets ~5.2 MB below it, `/state` the top 2 MB. Unset, the floor is the whole container and there is **no `/state`**. |
 | `CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP` | `y` | IDF | Push WiFi/lwIP buffers into PSRAM (§1.2). |
 | `CONFIG_SPANGAP_SDCARD` | `y` | spangap-core | Enable the SD-card mount. |
 | `CONFIG_SPANGAP_SDCARD_BUS_SDMMC` | `y` | spangap-core | Use the SDMMC peripheral (not SPI). |

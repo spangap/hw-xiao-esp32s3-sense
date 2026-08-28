@@ -16,7 +16,9 @@ This straddle ships **zero firmware sources**. The whole board profile rides in
 the `kconfig:` fragments of [`straddle.yaml`](straddle.yaml):
 
 - **Memory** — 8 MB flash (`CONFIG_ESPTOOLPY_FLASHSIZE_8MB`) and octal-mode
-  PSRAM (`CONFIG_SPIRAM_MODE_OCT`).
+  PSRAM (`CONFIG_SPIRAM_MODE_OCT`), with the state floor at 6 MB
+  (`CONFIG_SPANGAP_MAX_FIRMWARE_KB=6144`) so `/state` gets the top 2 MB
+  instead of `app` expanding over the whole chip.
 - **WiFi/lwIP into PSRAM** (`CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP`) — internal-
   DRAM relief for camera + bursty-video WiFi (see INTERNALS §1).
 - **SD card** — values for `spangap-core`'s SDMMC driver: 1-bit slot, CLK on
