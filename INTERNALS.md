@@ -45,7 +45,7 @@ This is deliberately **per-board, not a `spangap-core` default**: a display
 board such as the T-Deck has no internal headroom to spare and would starve
 WiFi's internal-only static RX buffers if the same symbol were set globally.
 
-### 1.3 The stageability stub
+### 1.3 The empty firmware component
 
 [`esp-idf/CMakeLists.txt`](esp-idf/CMakeLists.txt) is a bare
 `idf_component_register()` with no sources. Every staged straddle needs a
